@@ -70,7 +70,8 @@ localparam BREAK_OP = 7'h73;
 reg [3:0] state;
 reg [3:0] next_state; 
 reg [5 : 0] alu_op; 
-
+reg [2:0] funct3; 
+reg [6:0] funct7; 
 
 always@(*) begin
     state <= next_state; 
@@ -214,24 +215,45 @@ always @(*) begin
 end
 
 always @(*) begin
-    alu_op <= 6'000000; 
-    
+    alu_op <= 6'b000000; 
+    funct3 <= instruction_i[14 , 12]; 
+    funct7 <= instruction_i[31 , 25]; //either funct7 or imm[11:5]
+
     case(instruction_i[5:0])
         I_OP: begin
-            
+            case(funct3)
+                3'b000: alu_op <=6'b000000 ; 
+                3'b010: alu_op <= 6'b011100; 
+                3'b011: alu_op <= 6'b011110; 
+                3'b100: alu_op <= 6'b100100; 
+                3'b110: alu_op <= 6'b100110;  
+                3'b111: alu_op <= 6'b100111;
+                //special care 
+                3'b001: alu_op <= 6'b110001;
+                3'b101: alu_op <= if (funct7 == 0)  6'b110101 ; else 6'b111101 ;
+            endcase
         end
         R_OP : begin
-            
+            case(funct3)
+                3'b000: if (funct7 == 0)  alu_op <=6'b000000 ; else alu_op <= 6'b001000 ; 
+                3'b001: alu_op <= 6'b110001; 
+                3'b010: alu_op <= 6'b011100; 
+                3'b011: alu_op <= 6'b011110; 
+                3'b100: alu_op <= 6'b100100; 
+                3'b101: alu_op <= if (funct7 == 0)  6'b110101 ; else 6'b111101 ; 
+                3'b110: alu_op <= 6'b100110; 
+                3'b111: alu_op <= 6'b100111;
+            endcase
         end
         B_OP:begin
-            alu_op <= 6'b100000 || instruction_i[14 , 12] ; //01_#_funct3
+            alu_op <= 6'b011000 || instruction_i[14 , 12] ; //01_#_funct3
         end
-        JALR_OP: begin
+        
+        default: begin
             alu_op <= 6'b000000;  //add both operands
         end
-        LOAD1_OP: begin
-            
-        end
+
+        
     endcase
     
 end
