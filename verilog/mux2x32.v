@@ -6,7 +6,7 @@ module mux2x32 (
 );
 
 always@(*)begin
-    reg o_o <= if(sel_i) a_i else b_i
+    o_o = (sel_i)? b_i : a_i; 
 end
 
 endmodule

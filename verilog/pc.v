@@ -17,17 +17,17 @@ module pc (
   //! Use it to store the current PC value
   reg [31:0] pc_reg;
 
-  always @(posedge clk) begin
+  always @(posedge clk_i) begin
     if(~rst_ni) pc_reg <= 32'h80000000; 
     else begin
-     if(en_i && sel_alu_i) pc <= ((alu_i + imm_i) >> 2) << 2 ; 
+     if(en_i && sel_alu_i) pc_reg <=  alu_i & 32'hFFFF_FFFC; //jalr
      else begin
-      if(en_i && sel_pc_base_i && add_imm_i) pc <= pc - 32'h00_00_00_04 +  imm_i ; 
-      if(en_i && ~sel_pc_base_i && ~add_imm_i) pc <= pc + 32'h00_00_00_04 ; 
+      if(en_i && sel_pc_base_i && add_imm_i) pc_reg <= pc_reg - 32'h00_00_00_04 +  imm_i; //jal and branch  
+      if(en_i && ~sel_pc_base_i && ~add_imm_i) pc_reg <= pc_reg + 32'h00_00_00_04; // pc + 4
      end
     end
   end
 
-  assign addr_o => pc_reg
+  assign addr_o = pc_reg; 
 
 endmodule
