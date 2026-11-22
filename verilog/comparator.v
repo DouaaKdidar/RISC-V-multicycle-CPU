@@ -9,18 +9,18 @@ module comparator (
 );
 
 
-reg res; 
+reg res;
 
 always @(*) begin
     case(op_i)
     3'b000 : res = zero_i;
-    3'b001 : res = ~zero_i; 
-    3'b100 : res =(a_31_i & ~b_31_i) | (~(a_31_i ^ b_31_i) & diff_31_i) ; 
-    3'b101 : res =(~a_31_i & b_31_i) | (~(a_31_i ^ b_31_i) & ~diff_31_i) ; 
+    3'b001 : res = ~zero_i;
+    3'b100 : res =(a_31_i & ~b_31_i) | (~(a_31_i ^ b_31_i) & diff_31_i);
+    3'b101 : res =(~a_31_i & b_31_i) | (~(a_31_i ^ b_31_i) & ~diff_31_i);
     3'b110 : res =(~carry_i) & (~zero_i);
     3'b111 : res =carry_i | zero_i;
     default : res = 1'b0;
-    endcase 
+    endcase
 end
 
 assign r_o = res;

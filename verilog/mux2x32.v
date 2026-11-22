@@ -6,7 +6,7 @@ module mux2x32 (
 );
 
 always@(*)begin
-    o_o = (sel_i)? b_i : a_i; 
+    o_o = (sel_i)? b_i : a_i;
 end
 
 endmodule

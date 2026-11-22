@@ -8,7 +8,7 @@ module ir (
 
 always @(posedge clk_i) begin
     if(enable_i) begin
-        q_o <= d_i ; 
+        q_o <= d_i;
     end
 end
 endmodule

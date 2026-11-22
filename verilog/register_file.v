@@ -20,7 +20,6 @@ module register_file (
   assign b_o = (ab_i == 5'd0) ? 32'b0 : reg_array_r[ab_i];
 
   always @(posedge clk_i) begin
-   if(wren_i  &&  aw_i != 5'b00000) reg_array_r[aw_i] <= wrdata_i ; 
+   if(wren_i  &&  aw_i != 5'b00000) reg_array_r[aw_i] <= wrdata_i;
   end
-  
 endmodule
