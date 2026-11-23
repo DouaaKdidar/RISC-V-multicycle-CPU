@@ -15,7 +15,7 @@ always @(*) begin
     2'b01: res = b_i;
     2'b10: res = c_i;
     2'b11: res = d_i;
-    default: red = 32'0;
+    default: res = 32'b0;
     endcase
 end
 

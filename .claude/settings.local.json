@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(verilator --lint-only -Wall --timing --top-module cpu verilog/*.v verilog/cpu.sv)"
+    ]
+  }
+}

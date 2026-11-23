@@ -120,8 +120,17 @@ always @(posedge clk_i) begin
             BREAK: next_state <= BREAK;
 
             LOAD1: next_state <= LOAD2;
+            LOAD2: next_state <= FETCH1;
 
-            default : next_state <= FETCH1;
+            S_TYPE: next_state <= FETCH1;
+            B_TYPE: next_state <= FETCH1;
+            J_TYPE: next_state <= FETCH1;
+            JALR_TYPE: next_state <= FETCH1;
+
+            R_TYPE: next_state <= FETCH2;
+            I_TYPE: next_state <= FETCH2;
+            U_TYPE: next_state <= FETCH2;
+            default: next_state <= FETCH1;
         endcase
     end
 end
